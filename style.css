@@ -1,0 +1,275 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(
+        circle at center,
+        #7a0d0d 0%,
+        #2b0505 50%,
+        #000000 100%
+    );
+
+    overflow:auto;
+}
+
+/* Floating Movie Icons */
+
+.background-effects{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.icon{
+    position:absolute;
+
+    font-size:40px;
+
+    opacity:0.10;
+
+    animation:float 8s infinite ease-in-out;
+}
+
+.icon:nth-child(1){top:10%;left:5%;}
+.icon:nth-child(2){top:20%;right:10%;}
+.icon:nth-child(3){bottom:20%;left:8%;}
+.icon:nth-child(4){bottom:15%;right:12%;}
+.icon:nth-child(5){top:15%;right:20%;}
+.icon:nth-child(6){bottom:15%;left:20%;}
+.icon:nth-child(7){top:60%;right:15%;}
+.icon:nth-child(8){top:50%;left:3%;}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* Projector */
+
+.projector{
+    position:absolute;
+
+    top:10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:60px;
+
+    z-index:5;
+
+    filter:
+    drop-shadow(0 0 15px rgba(255,180,0,.6));
+}
+/* Heading */
+
+h1{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:3rem;
+    margin-top:60px;
+    margin-bottom:25px;
+    text-shadow:
+0 0 10px rgba(255,80,80,.6),
+0 0 20px rgba(255,0,0,.4);
+}
+
+/* Search */
+
+.search-box{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:25px;
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2A2A2A;
+
+    color:white;
+
+    font-size:16px;
+}
+
+.search-box button{
+
+    padding:15px 25px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#DC2626;
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.search-box button:hover{
+
+    background:#ef4444;
+
+    transform:translateY(-3px);
+}
+
+/* Movie Card */
+
+.movie-card{
+    transition:0.3s;
+    position:relative;
+
+    z-index:15;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1F2937,
+            #111827
+        );
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    border:
+        1px solid rgba(220,38,38,.4);
+
+    box-shadow:
+        0 0 40px rgba(255,190,80,.25),
+        0 10px 30px rgba(0,0,0,.6);
+
+    backdrop-filter:blur(8px);
+    
+}
+.movie-card{
+
+    max-width:700px;
+    margin:auto;
+}
+.movie-card:hover{
+    transform:translateY(-5px);
+}
+#poster{
+
+    width:220px;
+
+    height:320px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+
+    border:3px solid #dc2626;
+
+    box-shadow:
+    0 0 20px rgba(220,38,38,.5);
+}
+.container{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    max-width:900px;
+
+    margin:auto;
+    padding:20px;
+}
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:500px;
+    height:300px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,80,80,.35),
+            transparent 70%
+        );
+
+    z-index:-1;
+}
+#title{
+
+    color:white;
+
+    margin-bottom:12px;
+
+    font-size:2rem;
+}
+
+#year,
+#genre,
+#rating{
+
+    color:#d1d5db;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+}
+
+#plot{
+
+    margin-top:18px;
+
+    color:#e5e7eb;
+
+    line-height:1.6;
+}
